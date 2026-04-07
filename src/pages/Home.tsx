@@ -4,7 +4,8 @@ import { useApp } from '../contexts/AppContext'
 import { useEffect, useState } from 'react'
 
 export default function Home() {
-  const { t, settings, updateSettings, speak } = useApp()
+const { t, settings, updateSettings, speak, installPrompt, installApp } = useApp()
+
   const navigate = useNavigate()
   const [animated, setAnimated] = useState(false)
 
@@ -56,6 +57,11 @@ export default function Home() {
               <Map size={20} />
               {t('map')}
             </button>
+            {installPrompt && (
+              <button className="btn btn-success btn-lg" onClick={installApp}>
+                ⬇️ تثبيت التطبيق
+              </button>
+            )}
           </div>
         </div>
 
