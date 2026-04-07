@@ -105,7 +105,7 @@ export default function AdminPage() {
   const typeLabels: Record<string, string> = { elevator: t('elevator'), ramp: t('ramp'), toilet: t('accessibleToilet'), entrance: t('entrance'), exit: t('exit'), parking: t('parking'), reception: t('reception'), other: 'أخرى' }
 
   return (
-    <div style={{ padding: '20px', maxWidth: 900, margin: '0 auto' }}>
+    <div style={{ padding: '12px', maxWidth: 900, margin: '0 auto', paddingBottom: 80 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }}>
         <div style={{ width: 44, height: 44, borderRadius: 12, background: 'linear-gradient(135deg, #8b5cf6, #6366f1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <Shield size={22} color="white" />
@@ -116,12 +116,12 @@ export default function AdminPage() {
         </div>
       </div>
 
-      {/* Tabs */}
-      <div style={{ display: 'flex', gap: 4, marginBottom: 20, overflowX: 'auto', paddingBottom: 4 }}>
+      {/* Tabs - Bottom Bar */}
+      <div style={{ position: 'fixed', bottom: 0, left: 0, right: 0, display: 'flex', background: 'var(--surface)', borderTop: '1px solid var(--border)', zIndex: 100, paddingBottom: 'env(safe-area-inset-bottom)' }}>
         {tabs.map(({ id, icon: Icon, label }) => (
-          <button key={id} onClick={() => setTab(id)} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 14px', borderRadius: 'var(--radius-sm)', border: 'none', cursor: 'pointer', transition: 'var(--transition)', whiteSpace: 'nowrap', fontFamily: 'inherit', fontWeight: 600, fontSize: '0.85rem', background: tab === id ? 'rgba(99,102,241,0.2)' : 'transparent', color: tab === id ? 'var(--primary-light)' : 'var(--text-muted)', borderBottom: tab === id ? '2px solid var(--primary)' : '2px solid transparent' }}>
-            <Icon size={16} />
-            {label}
+          <button key={id} onClick={() => setTab(id)} title={label} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2, padding: '8px 2px', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontWeight: 600, fontSize: '0.6rem', background: tab === id ? 'rgba(99,102,241,0.1)' : 'transparent', color: tab === id ? 'var(--primary-light)' : 'var(--text-muted)', borderTop: tab === id ? '2px solid var(--primary)' : '2px solid transparent', minWidth: 0 }}>
+            <Icon size={tab === id ? 22 : 18} />
+            <span style={{ fontSize: '0.55rem', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', padding: '0 2px' }}>{label}</span>
           </button>
         ))}
       </div>
@@ -129,7 +129,7 @@ export default function AdminPage() {
       {/* Stats Tab */}
       {tab === 'stats' && (
         <div className="animate-fade-in">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 12, marginBottom: 20 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10, marginBottom: 16 }}>
             {[
               { label: t('activeBuildings'), value: buildings.length, icon: Building2, color: 'var(--primary)' },
               { label: t('floors'), value: totalFloors, icon: Layers, color: 'var(--secondary)' },
@@ -228,7 +228,7 @@ export default function AdminPage() {
       {/* Points Tab */}
       {tab === 'points' && (
         <div className="animate-fade-in">
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 16 }}>
             <div>
               <label>{t('buildings')}</label>
               <select value={selectedBuildingIdx} onChange={e => { setSelectedBuildingIdx(+e.target.value); setSelectedFloorIdx(0) }}>
@@ -271,7 +271,7 @@ export default function AdminPage() {
       {tab === 'qr' && (
         <div className="animate-fade-in">
           <h2 style={{ fontWeight: 700, marginBottom: 16 }}>توليد رموز QR</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 16 }}>
             <div>
               <label>{t('buildings')}</label>
               <select value={selectedBuildingIdx} onChange={e => { setSelectedBuildingIdx(+e.target.value); setSelectedFloorIdx(0) }}>
@@ -285,7 +285,7 @@ export default function AdminPage() {
               </select>
             </div>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: 12 }}>
             {points.map(p => (
               <div key={p.id} className="card" style={{ padding: '16px', textAlign: 'center', cursor: 'pointer' }} onClick={() => generateQR(p)}>
                 <div style={{ fontSize: '2rem', marginBottom: 8 }}>
